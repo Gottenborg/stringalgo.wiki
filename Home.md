@@ -43,3 +43,8 @@ So a set of ranges (s1, e1) and (s2, e2) are compared to see how much matches. T
 
 **Correction step:**
 Now we know there is a mismatch we need to correct the tree. Essentially we would have some k, where they pattern doesn’t work anymore, so we need to add two children. The parent must first become (s1, k), and the children will be (k, e1) and (k, e2). 
+
+## Suffix tree search
+
+When we have a search term that see want to match in the tree, we need to tranverse it.
+First to establish that the term definitely is not in the tree, comparing the first letters of the children of the root is suffient.
