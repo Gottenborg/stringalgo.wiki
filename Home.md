@@ -30,13 +30,16 @@ If the tree is empty, e.g. that the root has no child, then this suffix will be 
 
 **Matching step:**
 Traverse the tree all the way to the point where there is a mismatch. The mismatch is only considered, if the first letters actually match.
+
 So a set of ranges (s1, e1) and (s2, e2) are compared to see how much matches. There are a couple of different cases:
-If s[s1]!=s[s2], then we check the sibling of that node, if we reach none then we simply add this range as a new child.
-If s[k1]!=s[k2], If there is a mismatch we feed all of this information to the Correction step. However this does not count if they end with the same match.
-If e1<k2, if the match ends due to the range of the node ending, then we check the children of that node with the remainder of the range and repeat.
-	or if it just completely stops, so there is no child, make two new children, the first being the remainder of the range, 
-	and the second being the ending character for that first node.
-if k1>e2, if the second range runs out before, take and feed e2 to the Correction step.
+
+* If s[s1]!=s[s2], then we check the sibling of that node, if we reach none then we simply add this range as a new child.
+
+* If s[k1]!=s[k2], If there is a mismatch we feed all of this information to the Correction step. However this does not count if they end with the same match.
+
+* If e1<k2, if the match ends due to the range of the node ending, then we check the children of that node with the remainder of the range and repeat. or if it just completely stops, so there is no child, make two new children, the first being the remainder of the range, and the second being the ending character for that first node.
+
+* if k1>e2, if the second range runs out before, take and feed e2 to the Correction step.
 
 **Correction step:**
 Now we know there is a mismatch we need to correct the tree. Essentially we would have some k, where they pattern doesn’t work anymore, so we need to add two children. The parent must first become (s1, k), and the children will be (k, e1) and (k, e2). 
