@@ -49,6 +49,8 @@ Now we know there is a mismatch we need to correct the tree. Essentially we woul
 When we have a search term that see want to match in the tree, we need to tranverse it.
 First to establish that the term definitely is not in the tree, comparing the first letters of the children of the root is suffient.
 
-Once the node containing the first letter has been found, then the remainder of the term has to be search through that node.
+Once the node containing the first letter has been found, then the remainder of the term has to be searched through that node.
 
 For each new level we need to check the siblings to determine whether the term continues. If the siblings runout and its not matched, then the search term is not present in the tree.
+
+If the term is matched completely, then we have established that it is present in the tree.
