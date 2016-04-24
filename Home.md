@@ -54,3 +54,6 @@ Once the node containing the first letter has been found, then the remainder of 
 For each new level we need to check the siblings to determine whether the term continues. If the siblings runout and its not matched, then the search term is not present in the tree.
 
 If the term is matched completely, then we have established that it is present in the tree.
+
+Here is a visual representation of how a suffix tree of Mississippi looks like.
+![](http://puu.sh/otUys/7ed996961a.png)
